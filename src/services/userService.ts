@@ -1,5 +1,4 @@
 import type { User } from '@/schemas/user/index'
-import { httpErrors } from '@fastify/sensible'
 
 class UserService {
   private readonly users: User[] = [
@@ -9,11 +8,10 @@ class UserService {
   ]
 
   async getUsers({ request }: FastifyApi): Promise<User[]> {
+    // request context is always available in route handlers
+    // can be used for logging, tracing, or authorization
+    void request // placeholder to avoid unused variable warning
     
-    if(!request) {
-      throw httpErrors.badRequest('测试异常')
-    }
-
     return this.users
   }
 }
